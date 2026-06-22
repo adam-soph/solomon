@@ -1,0 +1,24 @@
+id = "holyc"
+name = "HolyC"
+description = "HolyC language support for the solomon/hcc dialect: syntax highlighting, outline, brackets, and indentation."
+version = "0.1.0"
+schema_version = 1
+authors = ["adam-soph"]
+repository = "https://github.com/adam-soph/solomon"
+
+# The grammar lives in this same monorepo at zed/grammars/holyc. Zed clones solomon
+# and builds the grammar from that subdirectory at the pinned revision, so `rev`
+# must be a solomon commit that contains the generated zed/grammars/holyc/src. Bump
+# it whenever you regenerate the parser (see README). solomon is private, so Zed
+# uses your git credentials to clone it.
+[grammars.holyc]
+repository = "https://github.com/adam-soph/solomon.git"
+path = "zed/grammars/holyc"
+rev = "6434306b6d1268f6b07cff420a52bff8b1ffbe3e"
+
+# The holyc-lsp language server (lsp/cmd/holyc-lsp in this repo) drives the hcc
+# front end for diagnostics, outline, hover, and completion. src/lib.rs launches it
+# from PATH (or an lsp.holyc-lsp.binary.path override). See README → Language server.
+[language_servers.holyc-lsp]
+name = "holyc-lsp"
+languages = ["HolyC"]

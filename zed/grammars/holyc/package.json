@@ -1,0 +1,21 @@
+{
+  "name": "tree-sitter-holyc",
+  "version": "0.1.0",
+  "description": "HolyC grammar for tree-sitter (solomon/hcc dialect)",
+  "license": "MIT",
+  "main": "bindings/node",
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "parse": "tree-sitter parse"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.25.0"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.holyc",
+      "file-types": ["HC", "hc"],
+      "injection-regex": "^holyc$"
+    }
+  ]
+}
